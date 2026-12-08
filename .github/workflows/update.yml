@@ -59,7 +59,7 @@ jobs:
         with:
           path: docs
 
-       - name: Kurz warten, damit das Artefakt sichtbar wird
+      - name: Kurz warten, damit das Artefakt sichtbar wird
         if: ${{ !cancelled() }}
         run: sleep 15
 

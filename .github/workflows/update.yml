@@ -59,6 +59,19 @@ jobs:
         with:
           path: docs
 
+       - name: Kurz warten, damit das Artefakt sichtbar wird
+        if: ${{ !cancelled() }}
+        run: sleep 15
+
       - id: deployment
         if: ${{ !cancelled() }}
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Pause vor dem zweiten Versuch
+        if: ${{ !cancelled() && steps.deployment.outcome == 'failure' }}
+        run: sleep 60
+
+      - name: Veröffentlichung wiederholen
+        if: ${{ !cancelled() && steps.deployment.outcome == 'failure' }}
         uses: actions/deploy-pages@v4
